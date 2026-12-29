@@ -10,6 +10,7 @@
     navToggle.addEventListener("click", function () {
       const isOpen = header.classList.toggle("is-open");
       navToggle.setAttribute("aria-expanded", String(isOpen));
+      navToggle.setAttribute("aria-label", isOpen ? "Fermer le menu" : "Ouvrir le menu");
     });
   }
 
@@ -26,6 +27,10 @@
       details.removeAttribute("open");
     });
     if (header) header.classList.remove("is-open");
+    if (navToggle) {
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.setAttribute("aria-label", "Ouvrir le menu");
+    }
   });
 
   /* Messages flash */
