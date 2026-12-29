@@ -1,0 +1,76 @@
+<div class="admin-page">
+  <div class="container">
+    <%- include('../partials/admin-nav') %>
+
+    <div class="admin-head">
+      <div>
+        <p class="eyebrow">Administration</p>
+        <h1>Rubriques</h1>
+        <p class="admin-head__sub">Ajoutez des onglets pointant vers une table Supabase pour afficher ses éléments.</p>
+      </div>
+    </div>
+
+    <% if (typeof errors !== 'undefined' && errors.global) { %>
+      <div class="alert alert--error"><%= errors.global %></div>
+    <% } %>
+
+    <!-- Ajouter une rubrique -->
+    <div class="card" style="margin-bottom:1.5rem;">
+      <div class="card__head"><h2>Ajouter une rubrique</h2></div>
+      <form method="post" action="/admin/rubriques">
+        <div class="field">
+          <label for="label">Libellé de la rubrique</label>
+          <input id="label" name="label" type="text" required placeholder="ex : Mes tables custom">
+        </div>
+        <div class="field">
+          <label for="table">Table Supabase</label>
+          <input id="table" name="table" type="text" required list="known-tables" placeholder="ex : products_karlashooping">
+          <datalist id="known-tables">
+            <% (typeof knownTables !== 'undefined' ? knownTables : []).forEach(function (t) { %>
+              <option value="<%= t %>"><%= t %></option>
+            <% }); %>
+          </datalist>
+          <p class="field-hint">Nom de table (schéma public). Filtré pour la sécurité.</p>
+        </div>
+        <div class="field">
+          <label for="filterCol">Colonne de filtre (optionnel)</label>
+          <input id="filterCol" name="filterCol" type="text" placeholder="ex : role">
+        </div>
+        <div class="field">
+          <label for="filterVal">Valeur du filtre (optionnel)</label>
+          <input id="filterVal" name="filterVal" type="text" placeholder="ex : admin">
+          <p class="field-hint">ex : filtrer une table sur <code>role = admin</code> pour ne voir que les admins.</p>
+        </div>
+        <button class="btn btn--accent" type="submit">Ajouter la rubrique</button>
+      </form>
+    </div>
+
+    <!-- Onglets = rubriques -->
+    <div class="card">
+      <div class="card__head"><h2>Rubriques disponibles</h2></div>
+      <% if (rubriques.length) { %>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Libellé</th><th>Table</th><th>Actions</th></tr></thead>
+            <tbody>
+              <% rubriques.forEach(function (r) { %>
+                <tr>
+                  <td><a href="/admin/rubriques/<%= r.id %>"><%= r.label %></a></td>
+                  <td><code><%= r.table %></code><% if (r.filter) { %> <small>· <%= r.filter.col %>=<%= r.filter.val %></small><% } %></td>
+                  <td>
+                    <a class="btn btn--soft" href="/admin/rubriques/<%= r.id %>">Charger les éléments →</a>
+                    <form method="post" action="/admin/rubriques/<%= r.id %>/supprimer" style="display:inline;" data-confirm="Retirer cette rubrique ?">
+                      <button class="btn btn--danger" type="submit">Retirer</button>
+                    </form>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <p class="admin-empty">Aucune rubrique.</p>
+      <% } %>
+    </div>
+  </div>
+</div>

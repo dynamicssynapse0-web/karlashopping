@@ -1,0 +1,46 @@
+<div class="admin-page">
+  <div class="container">
+    <%- include('../partials/admin-nav') %>
+
+    <div class="admin-head">
+      <div>
+        <p class="eyebrow">Rubrique · table <code><%= table %></code></p>
+        <h1><%= rubrique.label %></h1>
+        <p class="admin-head__sub"><%= rows.length %> élément(s) chargé(s) depuis Supabase.</p>
+      </div>
+      <a class="btn btn--soft" href="/admin/rubriques">← Rubriques</a>
+    </div>
+
+    <% if (tableError) { %>
+      <div class="alert alert--error"><%= tableError %></div>
+    <% } %>
+
+    <!-- Onglets rubriques -->
+    <nav class="admin-nav" aria-label="Rubriques" style="margin-bottom:1rem;">
+      <% (typeof rubriques !== 'undefined' ? rubriques : []).forEach(function (r) { %>
+        <a href="/admin/rubriques/<%= r.id %>" class="<%= r.id === rubrique.id ? 'is-active' : '' %>"><%= r.label %></a>
+      <% }); %>
+    </nav>
+
+    <div class="card">
+      <% if (rows.length) { %>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><% columns.forEach(function (c) { %><th><%= c %></th><% }); %></tr></thead>
+            <tbody>
+              <% rows.forEach(function (row) { %>
+                <tr>
+                  <% columns.forEach(function (c) { %>
+                    <td><%= (row[c] === null || row[c] === undefined) ? '—' : String(typeof row[c] === 'object' ? JSON.stringify(row[c]) : row[c]).slice(0, 200) %></td>
+                  <% }); %>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } else if (!tableError) { %>
+        <p class="admin-empty">Table vide.</p>
+      <% } %>
+    </div>
+  </div>
+</div>

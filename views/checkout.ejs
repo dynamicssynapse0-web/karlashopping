@@ -1,0 +1,167 @@
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+      <a href="/">Accueil</a><span>/</span><a href="/panier">Panier</a><span>/</span><span class="is-current">Commande</span>
+    </nav>
+    <h1>Finaliser ma commande</h1>
+    <ol class="steps" aria-label="Étapes de commande">
+      <li class="is-done"><span>1</span> Panier</li>
+      <li class="is-current"><span>2</span> Livraison</li>
+      <li><span>3</span> Confirmation</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--top">
+  <div class="container checkout-layout">
+    <form class="checkout-form card" action="/commande" method="post" novalidate>
+      <% if (errors.global) { %>
+        <div class="alert alert--error" role="alert"><%= errors.global %></div>
+      <% } %>
+
+      <fieldset class="form-section">
+        <legend>
+          <span class="form-section__step">01</span>
+          Vos coordonnées
+        </legend>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Nom complet *</label>
+            <input id="name" name="name" type="text" autocomplete="name" required
+                   value="<%= values.name %>" class="<%= errors.name ? 'has-error' : '' %>">
+            <% if (errors.name) { %><p class="field-error"><%= errors.name %></p><% } %>
+          </div>
+          <div class="field">
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" autocomplete="email" required
+                   value="<%= values.email %>" class="<%= errors.email ? 'has-error' : '' %>">
+            <% if (errors.email) { %><p class="field-error"><%= errors.email %></p><% } %>
+          </div>
+          <div class="field">
+            <label for="phone">Téléphone *</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required
+                   value="<%= values.phone %>" placeholder="06 12 34 56 78" class="<%= errors.phone ? 'has-error' : '' %>">
+            <% if (errors.phone) { %><p class="field-error"><%= errors.phone %></p><% } %>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-section">
+        <legend>
+          <span class="form-section__step">02</span>
+          Adresse de livraison
+        </legend>
+
+        <div class="form-grid">
+          <div class="field field--full">
+            <label for="address">Adresse *</label>
+            <input id="address" name="address" type="text" autocomplete="street-address" required
+                   value="<%= values.address %>" placeholder="12 rue des Lilas" class="<%= errors.address ? 'has-error' : '' %>">
+            <% if (errors.address) { %><p class="field-error"><%= errors.address %></p><% } %>
+          </div>
+          <div class="field">
+            <label for="postalCode">Code postal *</label>
+            <input id="postalCode" name="postalCode" type="text" autocomplete="postal-code" required
+                   value="<%= values.postalCode %>" class="<%= errors.postalCode ? 'has-error' : '' %>">
+            <% if (errors.postalCode) { %><p class="field-error"><%= errors.postalCode %></p><% } %>
+          </div>
+          <div class="field">
+            <label for="city">Ville *</label>
+            <input id="city" name="city" type="text" autocomplete="address-level2" required
+                   value="<%= values.city %>" class="<%= errors.city ? 'has-error' : '' %>">
+            <% if (errors.city) { %><p class="field-error"><%= errors.city %></p><% } %>
+          </div>
+          <div class="field">
+            <label for="country">Pays *</label>
+            <input id="country" name="country" type="text" autocomplete="country-name" required
+                   value="<%= values.country %>" class="<%= errors.country ? 'has-error' : '' %>">
+            <% if (errors.country) { %><p class="field-error"><%= errors.country %></p><% } %>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-section">
+        <legend>
+          <span class="form-section__step">03</span>
+          Paiement
+        </legend>
+
+        <div class="payment-options">
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="cod"
+                   <%= values.paymentMethod !== 'card' ? 'checked' : '' %>>
+            <span>
+              <strong>Paiement à la livraison</strong>
+              <small>Réglez en espèces ou par carte au moment de la réception.</small>
+            </span>
+          </label>
+
+          <label class="payment-option is-disabled">
+            <input type="radio" name="paymentMethod" value="card" disabled>
+            <span>
+              <strong>Carte bancaire en ligne</strong>
+              <small>Bientôt disponible — nous préparons le paiement sécurisé.</small>
+            </span>
+          </label>
+        </div>
+        <% if (errors.paymentMethod) { %><p class="field-error"><%= errors.paymentMethod %></p><% } %>
+      </fieldset>
+
+      <fieldset class="form-section">
+        <legend>
+          <span class="form-section__step">04</span>
+          Un mot pour la boutique ? <small>(facultatif)</small>
+        </legend>
+        <div class="field">
+          <label for="notes" class="sr-only">Instructions de livraison</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Code d’entrée, instructions de livraison…"><%= values.notes %></textarea>
+        </div>
+      </fieldset>
+
+      <div class="checkout-form__footer">
+        <a class="text-link" href="/panier">← Retour au panier</a>
+        <button class="btn btn--accent btn--lg" type="submit">Confirmer ma commande · <%= formatPrice(cart.total) %></button>
+      </div>
+    </form>
+
+    <aside class="summary summary--checkout">
+      <h2>Votre commande</h2>
+
+      <ul class="summary__items">
+        <% cart.items.forEach(function (item) { %>
+          <li>
+            <img src="<%= item.product.image %>" alt="" loading="lazy"
+                 onerror="this.onerror=null;this.src='/img/placeholder.svg'">
+            <div>
+              <p><%= item.product.name %></p>
+              <small>Qté <%= item.quantity %></small>
+            </div>
+            <span><%= formatPrice(item.lineTotal) %></span>
+          </li>
+        <% }); %>
+      </ul>
+
+      <div class="summary__row">
+        <span>Sous-total</span>
+        <span><%= formatPrice(cart.subtotal) %></span>
+      </div>
+      <div class="summary__row">
+        <span>Livraison</span>
+        <span><%= cart.shippingFee === 0 ? 'Offerte' : formatPrice(cart.shippingFee) %></span>
+      </div>
+      <div class="summary__total">
+        <span>Total</span>
+        <strong><%= formatPrice(cart.total) %></strong>
+      </div>
+
+      <p class="summary__note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="4" y="10" width="16" height="10" rx="2"></rect>
+          <path d="M8 10V8a4 4 0 0 1 8 0v2"></path>
+        </svg>
+        Vos informations sont utilisées uniquement pour traiter votre commande.
+      </p>
+    </aside>
+  </div>
+</section>

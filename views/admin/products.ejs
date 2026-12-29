@@ -1,0 +1,72 @@
+<div class="admin-page">
+  <div class="container">
+    <%- include('../partials/admin-nav') %>
+
+    <div class="admin-head">
+      <div>
+        <p class="eyebrow">Catalogue</p>
+        <h1>Produits</h1>
+        <p class="admin-head__sub"><%= products.length %> référence<%= products.length > 1 ? 's' : '' %> en ligne.</p>
+      </div>
+      <a class="btn btn--accent" href="/admin/produits/nouveau">+ Nouveau produit</a>
+    </div>
+
+    <div class="card">
+      <% if (products.length) { %>
+        <div class="table-wrap">
+          <table class="table table--products">
+            <thead>
+              <tr>
+                <th>Produit</th>
+                <th>Catégorie</th>
+                <th>Prix</th>
+                <th>Stock</th>
+                <th>Vedette</th>
+                <th class="is-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% products.forEach(function (product) { %>
+                <tr>
+                  <td>
+                    <div class="table-product">
+                      <img src="<%= product.image %>" alt="" loading="lazy"
+                           onerror="this.onerror=null;this.src='/img/placeholder.svg'">
+                      <div>
+                        <a href="/produit/<%= product.slug %>" target="_blank" rel="noopener"><%= product.name %></a>
+                        <small><%= product.slug %></small>
+                      </div>
+                    </div>
+                  </td>
+                  <td><%= product.category %></td>
+                  <td><%= formatPrice(product.price) %></td>
+                  <td>
+                    <span class="stock-pill <%= product.stock === 0 ? 'stock-pill--out' : product.stock <= 5 ? 'stock-pill--low' : '' %>">
+                      <%= product.stock %>
+                    </span>
+                  </td>
+                  <td><%= product.featured ? 'Oui' : '—' %></td>
+                  <td>
+                    <div class="table-actions">
+                      <a class="link-btn" href="/admin/produits/<%= product.id %>/modifier">Modifier</a>
+                      <form action="/admin/produits/<%= product.id %>/supprimer" method="post"
+                            data-confirm="Supprimer définitivement « <%= product.name %> » ?">
+                        <button class="link-btn link-btn--danger" type="submit">Supprimer</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <div class="empty-state empty-state--boxed">
+          <p class="empty-state__title">Aucun produit dans le catalogue</p>
+          <p>Ajoutez votre première référence pour ouvrir la boutique.</p>
+          <a class="btn btn--accent" href="/admin/produits/nouveau">Créer un produit</a>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>

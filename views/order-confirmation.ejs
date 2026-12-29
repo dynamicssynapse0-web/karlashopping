@@ -1,0 +1,86 @@
+<section class="confirmation-hero">
+  <div class="container">
+    <div class="confirmation-hero__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+      </svg>
+    </div>
+    <p class="eyebrow">Commande <%= order.reference %></p>
+    <h1>Merci pour votre commande !</h1>
+    <p class="confirmation-hero__text">
+      Votre commande a bien été enregistrée. Nous la préparons avec soin et
+      vous recevrez un email dès son expédition.
+    </p>
+    <p class="confirmation-hero__meta">
+      Passée le <%= formatDate(order.createdAt) %> · <%= order.items.length %> article<%= order.items.length > 1 ? 's' : '' %>
+    </p>
+  </div>
+</section>
+
+<section class="section section--top">
+  <div class="container order-detail">
+    <div class="order-detail__main">
+      <div class="card">
+        <div class="card__head">
+          <h2>Articles commandés</h2>
+          <span class="status-badge status-badge--<%= order.status %>"><%= statusLabels[order.status] || order.status %></span>
+        </div>
+
+        <ul class="order-items">
+          <% order.items.forEach(function (item) { %>
+            <li>
+              <a href="/produit/<%= item.slug %>" class="order-items__media">
+                <img src="<%= item.image %>" alt="" loading="lazy"
+                     onerror="this.onerror=null;this.src='/img/placeholder.svg'">
+              </a>
+              <div class="order-items__body">
+                <a href="/produit/<%= item.slug %>"><%= item.name %></a>
+                <small>Qté <%= item.quantity %> · <%= formatPrice(item.price) %> l’unité</small>
+              </div>
+              <span><%= formatPrice(item.price * item.quantity) %></span>
+            </li>
+          <% }); %>
+        </ul>
+
+        <div class="order-totals">
+          <div><span>Sous-total</span><span><%= formatPrice(order.subtotal) %></span></div>
+          <div><span>Livraison</span><span><%= order.shippingFee === 0 ? 'Offerte' : formatPrice(order.shippingFee) %></span></div>
+          <div class="order-totals__total"><span>Total</span><strong><%= formatPrice(order.total) %></strong></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="order-detail__side">
+      <div class="card card--soft">
+        <h2>Livraison</h2>
+        <p class="order-address">
+          <strong><%= order.customer.name %></strong><br>
+          <%= order.shipping.address %><br>
+          <%= order.shipping.postalCode %> <%= order.shipping.city %><br>
+          <%= order.shipping.country %>
+        </p>
+        <p class="order-contact">
+          <%= order.customer.email %><br>
+          <%= order.customer.phone %>
+        </p>
+      </div>
+
+      <div class="card card--soft">
+        <h2>Paiement</h2>
+        <p><%= paymentLabel %></p>
+        <% if (order.notes) { %>
+          <p class="order-notes"><span>Votre message :</span> <%= order.notes %></p>
+        <% } %>
+      </div>
+
+      <div class="order-actions">
+        <a class="btn btn--accent btn--block" href="/boutique">Continuer mes achats</a>
+        <% if (user) { %>
+          <a class="btn btn--soft btn--block" href="/mes-commandes">Voir mes commandes</a>
+        <% } %>
+      </div>
+
+      <p class="order-reference">Conservez votre référence : <strong><%= order.reference %></strong></p>
+    </aside>
+  </div>
+</section>

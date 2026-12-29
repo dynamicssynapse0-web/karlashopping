@@ -1,0 +1,67 @@
+<div class="admin-page">
+  <div class="container">
+    <%- include('../partials/admin-nav') %>
+
+    <div class="admin-head">
+      <div>
+        <p class="eyebrow">Suivi</p>
+        <h1>Commandes</h1>
+        <p class="admin-head__sub"><%= orders.length %> commande<%= orders.length > 1 ? 's' : '' %> au total.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <% if (orders.length) { %>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Référence</th>
+                <th>Client</th>
+                <th>Date</th>
+                <th>Articles</th>
+                <th>Total</th>
+                <th>Statut</th>
+                <th class="is-right">Détail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% orders.forEach(function (order) { %>
+                <tr>
+                  <td><strong><%= order.reference %></strong></td>
+                  <td>
+                    <%= order.customer.name %><br>
+                    <small><%= order.customer.email %></small>
+                  </td>
+                  <td><%= formatDateTime(order.createdAt) %></td>
+                  <td><%= order.items.reduce(function (sum, item) { return sum + item.quantity; }, 0) %></td>
+                  <td><%= formatPrice(order.total) %></td>
+                  <td>
+                    <form class="status-form" action="/admin/commandes/<%= order.id %>/statut" method="post">
+                      <select name="status" aria-label="Statut de la commande <%= order.reference %>" data-auto-submit>
+                        <% statuses.forEach(function (status) { %>
+                          <option value="<%= status %>" <%= order.status === status ? 'selected' : '' %>>
+                            <%= statusLabels[status] %>
+                          </option>
+                        <% }); %>
+                      </select>
+                      <button class="link-btn" type="submit">OK</button>
+                    </form>
+                  </td>
+                  <td class="is-right">
+                    <a class="link-btn" href="/confirmation/<%= order.id %>" target="_blank" rel="noopener">Ouvrir</a>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <div class="empty-state empty-state--boxed">
+          <p class="empty-state__title">Aucune commande pour l’instant</p>
+          <p>Les commandes passées sur la boutique apparaîtront ici.</p>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>

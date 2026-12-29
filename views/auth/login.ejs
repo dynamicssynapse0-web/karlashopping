@@ -1,0 +1,55 @@
+<section class="auth-section">
+  <div class="container auth-layout">
+    <div class="auth-card card">
+      <p class="eyebrow">Mon compte</p>
+      <h1>Connexion</h1>
+      <p class="auth-intro">Ravi de vous revoir. Connectez-vous pour suivre vos commandes.</p>
+
+      <% if (errors.global) { %>
+        <div class="alert alert--error" role="alert"><%= errors.global %></div>
+      <% } %>
+
+      <form action="/connexion" method="post" novalidate>
+        <div class="field">
+          <label for="email">Adresse email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required
+                 value="<%= values.email %>" class="<%= errors.email ? 'has-error' : '' %>">
+          <% if (errors.email) { %><p class="field-error"><%= errors.email %></p><% } %>
+        </div>
+
+        <div class="field">
+          <label for="password">Mot de passe</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required
+                 class="<%= errors.password ? 'has-error' : '' %>">
+          <% if (errors.password) { %><p class="field-error"><%= errors.password %></p><% } %>
+        </div>
+
+        <button class="btn btn--accent btn--block btn--lg" type="submit">Se connecter</button>
+      </form>
+
+      <p class="auth-switch">Pas encore de compte ? <a href="/inscription">Créer un compte</a></p>
+
+      <% if (demoMode) { %>
+        <div class="demo-hint">
+          <strong>Compte de démonstration</strong>
+          <p>Admin : <%= adminEmail %> · mot de passe : <code>admin1234</code></p>
+          <p>Vous pouvez aussi créer un compte client en quelques secondes.</p>
+        </div>
+      <% } else if (!authReady) { %>
+        <div class="alert alert--warning">
+          La connexion Supabase n’est pas encore configurée (clé API manquante).
+        </div>
+      <% } %>
+    </div>
+
+    <aside class="auth-aside">
+      <p class="eyebrow">L’espace client</p>
+      <blockquote>« Chaque commande est préparée à la main, avec le même soin que si elle partait pour un ami. »</blockquote>
+      <ul>
+        <li>Suivi de vos commandes en un clin d’œil</li>
+        <li>Adresses enregistrées pour commander plus vite</li>
+        <li>Accès anticipé aux nouveautés</li>
+      </ul>
+    </aside>
+  </div>
+</section>

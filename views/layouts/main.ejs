@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= typeof title !== 'undefined' && title ? title + ' · ' : '' %><%= storeName %></title>
+  <meta name="description" content="<%= storeName %> — boutique de mode et de vêtements. Livraison offerte dès <%= formatPrice(freeShippingThreshold) %>.">
+  <meta name="theme-color" content="#742b40">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:opsz,wght@5..144,400;5..144,500;5..144,600;5..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <%- include('../partials/header') %>
+
+  <% if (flash) { %>
+    <div class="flash flash--<%= flash.type %>" id="flash" role="status">
+      <span><%= flash.message %></span>
+      <button type="button" class="flash__close" data-dismiss="flash" aria-label="Fermer">&times;</button>
+    </div>
+  <% } %>
+
+  <main id="contenu">
+    <%- body %>
+  </main>
+
+  <%- include('../partials/footer') %>
+
+  <script src="/js/app.js" defer></script>
+  <script src="/js/product-search.js" defer></script>
+  <% if (supabaseWebConfig) { %>
+    <script id="supabase-config" type="application/json"><%- supabaseConfigJson %></script>
+    <script type="module" src="/js/firebase-client.js"></script>
+  <% } %>
+</body>
+</html>

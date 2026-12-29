@@ -1,0 +1,61 @@
+<div class="admin-page">
+  <div class="container">
+    <%- include('../partials/admin-nav') %>
+
+    <div class="admin-head">
+      <div>
+        <p class="eyebrow">Catalogue</p>
+        <h1>Stocks faibles</h1>
+        <p class="admin-head__sub">Les références à réapprovisionner en priorité.</p>
+      </div>
+      <a class="btn btn--soft" href="/admin/produits">← Tous les produits</a>
+    </div>
+
+    <div class="card">
+      <% if (products.length) { %>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Produit</th>
+                <th>Catégorie</th>
+                <th>Stock</th>
+                <th class="is-right">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% products.forEach(function (product) { %>
+                <tr>
+                  <td>
+                    <div class="table-product">
+                      <img src="<%= product.image %>" alt="" loading="lazy"
+                           onerror="this.onerror=null;this.src='/img/placeholder.svg'">
+                      <div>
+                        <span><%= product.name %></span>
+                        <small><%= formatPrice(product.price) %></small>
+                      </div>
+                    </div>
+                  </td>
+                  <td><%= product.category %></td>
+                  <td>
+                    <span class="stock-pill <%= product.stock === 0 ? 'stock-pill--out' : 'stock-pill--low' %>">
+                      <%= product.stock %> en stock
+                    </span>
+                  </td>
+                  <td class="is-right">
+                    <a class="link-btn" href="/admin/produits/<%= product.id %>/modifier">Réapprovisionner</a>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <div class="empty-state empty-state--boxed">
+          <p class="empty-state__title">Tous les stocks sont bons</p>
+          <p>Aucun produit ne passe sous le seuil critique.</p>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>

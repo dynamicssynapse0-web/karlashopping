@@ -1,0 +1,14 @@
+<section class="error-page">
+  <div class="container">
+    <p class="error-page__code">500</p>
+    <h1>Quelque chose s’est mal passé.</h1>
+    <p>Notre équipe a été prévenue. Vous pouvez réessayer dans quelques instants.</p>
+    <% if (message) { %>
+      <pre class="error-page__debug"><%= message %></pre>
+    <% } %>
+    <div class="error-page__actions">
+      <a class="btn btn--accent" href="/">Retour à l’accueil</a>
+      <a class="btn btn--soft" href="/boutique">Voir la boutique</a>
+    </div>
+  </div>
+</section>

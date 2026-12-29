@@ -1,0 +1,151 @@
+<div class="admin-page">
+  <div class="container">
+    <%- include('../partials/admin-nav') %>
+
+    <div class="admin-head">
+      <div>
+        <p class="eyebrow">Catalogue</p>
+        <h1><%= isEdit ? 'Modifier le produit' : 'Nouveau produit' %></h1>
+        <p class="admin-head__sub"><%= isEdit ? values.name : 'Ajoutez une nouvelle référence à la boutique.' %></p>
+      </div>
+      <a class="btn btn--soft" href="/admin/produits">← Retour aux produits</a>
+    </div>
+
+    <% if (errors && Object.keys(errors).length) { %>
+      <div class="alert alert--error" role="alert">Merci de corriger les champs signalés.</div>
+    <% } %>
+
+    <form class="card form-card" method="post"
+          action="<%= isEdit ? '/admin/produits/' + product.id : '/admin/produits' %>"
+          enctype="multipart/form-data" novalidate>
+      <div class="form-card__grid">
+        <div class="form-card__main">
+          <div class="field">
+            <label for="name">Nom du produit *</label>
+            <input id="name" name="name" type="text" required value="<%= values.name %>"
+                   class="<%= errors.name ? 'has-error' : '' %>" placeholder="Sac tote en cuir Ambre">
+            <% if (errors.name) { %><p class="field-error"><%= errors.name %></p><% } %>
+          </div>
+
+          <div class="field">
+            <label for="slug">Slug (URL) <span class="field-optional">auto si vide</span></label>
+            <input id="slug" name="slug" type="text" value="<%= typeof values.slug !== 'undefined' ? values.slug : '' %>"
+                   class="<%= errors.slug ? 'has-error' : '' %>" placeholder="sac-tote-en-cuir-ambre">
+            <p class="field-hint">Identifiant dans l’URL `/produit/…`. Laissez vide → généré depuis le nom. Unicité assurée.</p>
+          </div>
+
+          <% if (isEdit && product) { %>
+            <p class="field-hint">Référence interne : <code><%= product.id %></code></p>
+          <% } %>
+
+          <div class="field">
+            <label for="description">Description *</label>
+            <textarea id="description" name="description" rows="6" required
+                      class="<%= errors.description ? 'has-error' : '' %>"
+                      placeholder="Matières, dimensions, entretien…"><%= values.description %></textarea>
+            <% if (errors.description) { %><p class="field-error"><%= errors.description %></p><% } %>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="price">Prix (€) *</label>
+              <input id="price" name="price" type="text" inputmode="decimal" required
+                     value="<%= values.price %>" class="<%= errors.price ? 'has-error' : '' %>" placeholder="89,00">
+              <% if (errors.price) { %><p class="field-error"><%= errors.price %></p><% } %>
+            </div>
+
+            <div class="field">
+              <label for="compareAtPrice">Prix barré (€)</label>
+              <input id="compareAtPrice" name="compareAtPrice" type="text" inputmode="decimal"
+                     value="<%= values.compareAtPrice || '' %>" class="<%= errors.compareAtPrice ? 'has-error' : '' %>" placeholder="120,00">
+              <% if (errors.compareAtPrice) { %><p class="field-error"><%= errors.compareAtPrice %></p><% } %>
+            </div>
+
+            <div class="field">
+              <label for="category">Catégorie *</label>
+              <input id="category" name="category" type="text" list="category-options" required
+                     value="<%= values.category %>" class="<%= errors.category ? 'has-error' : '' %>"
+                     placeholder="Accessoires">
+              <datalist id="category-options">
+                <% categories.forEach(function (category) { %>
+                  <option value="<%= category.name %>"></option>
+                <% }); %>
+              </datalist>
+              <% if (errors.category) { %><p class="field-error"><%= errors.category %></p><% } %>
+            </div>
+
+            <div class="field">
+              <label for="stock">Stock *</label>
+              <input id="stock" name="stock" type="number" min="0" step="1" required
+                     value="<%= values.stock %>" class="<%= errors.stock ? 'has-error' : '' %>">
+              <% if (errors.stock) { %><p class="field-error"><%= errors.stock %></p><% } %>
+            </div>
+          </div>
+
+          <!-- Image : URL + UPLOAD fichier -->
+          <div class="field">
+            <label for="image">Image (URL)</label>
+            <input id="image" name="image" type="url" value="<%= values.image || '' %>"
+                   class="<%= errors.image ? 'has-error' : '' %>" data-image-input
+                   placeholder="https://images.unsplash.com/…">
+            <p class="field-hint">URL externe, ou laissez vide. L’upload ci-dessous prime. Vide → image par défaut.</p>
+          </div>
+
+          <div class="field">
+            <label for="imageFile">Image principale (upload)</label>
+            <input id="imageFile" name="imageFile" type="file" accept="image/*"
+                   class="<%= errors.image ? 'has-error' : '' %>" data-image-file>
+            <p class="field-hint">JPG / PNG / WEBP / SVG, 5 Mo max. Stockée dans Supabase Storage <code>product-images</code>. Prévisu + retrait avant upload.</p>
+            <% if (errors.image) { %><p class="field-error"><%= errors.image %></p><% } %>
+          </div>
+          <div class="image-preview-list" data-main-file-preview></div>
+
+          <div class="field">
+            <label for="imageFiles">Images secondaires (upload, plusieurs)</label>
+            <input id="imageFiles" name="imageFiles" type="file" accept="image/*" multiple data-image-files>
+            <p class="field-hint">Galerie produit. 5 Mo max chacune. Ajoutées à <code>images_karlashopping</code>. Prévisu + retrait avant upload.</p>
+          </div>
+
+          <label class="checkbox">
+            <input type="checkbox" name="featured" <%= values.featured ? 'checked' : '' %>>
+            <span>Mettre en avant sur la page d’accueil</span>
+          </label>
+        </div>
+
+        <aside class="form-card__side">
+          <p class="field-label">Aperçu image principale</p>
+          <div class="image-preview">
+            <img data-image-preview
+                 src="<%= values.image || '/img/placeholder.svg' %>" alt="Aperçu du produit"
+                 onerror="this.onerror=null;this.src='/img/placeholder.svg'">
+          </div>
+
+          <% if (typeof values.secondaryImages !== 'undefined' && values.secondaryImages && values.secondaryImages.length) { %>
+            <p class="field-label">Images secondaires actuelles (retirables)</p>
+            <div class="image-preview-list">
+              <% values.secondaryImages.forEach(function (src) { %>
+                <div class="preview-chip" data-saved-secondary>
+                  <img src="<%= src %>" alt="" onerror="this.onerror=null;this.src='/img/placeholder.svg'">
+                  <button type="button" class="preview-chip__remove" data-remove-saved-secondary data-url="<%= src %>" aria-label="Retirer cette image secondaire">✕</button>
+                </div>
+              <% }); %>
+            </div>
+          <% } %>
+          <!-- images secondaires nouvellement sélectionnées (prévisu + retrait) -->
+          <div class="image-preview-list" data-secondary-preview></div>
+          <p class="form-card__note">
+            Privilégiez une image portrait d’au moins 800 px de large,
+            sur fond clair, pour un rendu optimal.
+          </p>
+        </aside>
+      </div>
+
+      <input type="hidden" name="removedSecondary" value="" data-removed-secondary>
+
+      <div class="form-card__footer">
+        <a class="btn btn--ghost" href="/admin/produits">Annuler</a>
+        <button class="btn btn--accent" type="submit"><%= isEdit ? 'Enregistrer les modifications' : 'Créer le produit' %></button>
+      </div>
+    </form>
+  </div>
+</div>

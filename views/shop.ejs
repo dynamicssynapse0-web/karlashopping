@@ -1,0 +1,106 @@
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+      <a href="/">Accueil</a><span>/</span><a href="/boutique">Boutique</a>
+      <% if (filters.category) { %><span>/</span><span class="is-current"><%= filters.category %></span><% } %>
+    </nav>
+    <div class="page-head__row">
+      <div>
+        <h1>
+          <% if (filters.q) { %>Résultats pour «&nbsp;<%= filters.q %>&nbsp;»<% } else if (filters.category) { %><%= filters.category %><% } else { %>Toute la boutique<% } %>
+        </h1>
+        <p class="page-head__sub"><%= total %> produit<%= total > 1 ? 's' : '' %> à découvrir</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--top">
+  <div class="container shop-layout">
+    <aside class="shop-sidebar" id="filtres">
+      <form class="search-form" action="/boutique" method="get" role="search">
+        <label for="search-q">Rechercher</label>
+        <div class="search-input">
+          <input id="search-q" type="search" name="q" value="<%= filters.q %>" placeholder="Sac, bougie, lin…">
+          <button type="submit" aria-label="Lancer la recherche">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path>
+            </svg>
+          </button>
+        </div>
+        <% if (filters.category) { %><input type="hidden" name="categorie" value="<%= filters.category %>"><% } %>
+        <% if (filters.sort && filters.sort !== 'newest') { %><input type="hidden" name="tri" value="<%= filters.sort %>"><% } %>
+      </form>
+
+      <div class="filter-block">
+        <h3>Catégories</h3>
+        <ul class="filter-list">
+          <li>
+            <a href="/boutique<%= filters.q ? '?q=' + encodeURIComponent(filters.q) : '' %>"
+               class="<%= !filters.category ? 'is-active' : '' %>">Toutes les pièces</a>
+          </li>
+          <% categories.forEach(function (category) { %>
+            <li>
+              <a href="/boutique?categorie=<%= encodeURIComponent(category.name) %><%= filters.q ? '&q=' + encodeURIComponent(filters.q) : '' %>"
+                 class="<%= filters.category.toLowerCase() === category.name.toLowerCase() ? 'is-active' : '' %>">
+                <%= category.name %> <span><%= category.count %></span>
+              </a>
+            </li>
+          <% }); %>
+        </ul>
+      </div>
+
+      <div class="sidebar-note">
+        <p class="sidebar-note__title">Besoin d’un conseil ?</p>
+        <p>Écrivez-nous, nous répondons sous 24h ouvrées.</p>
+        <a href="mailto:bonjour@maisoniyanna.test">bonjour@maisoniyanna.test</a>
+      </div>
+    </aside>
+
+    <div class="shop-results">
+      <div class="shop-toolbar">
+        <p class="shop-toolbar__count"><strong><%= total %></strong> résultat<%= total > 1 ? 's' : '' %></p>
+        <form class="sort-form" action="/boutique" method="get">
+          <% if (filters.category) { %><input type="hidden" name="categorie" value="<%= filters.category %>"><% } %>
+          <% if (filters.q) { %><input type="hidden" name="q" value="<%= filters.q %>"><% } %>
+          <label for="sort">Trier par</label>
+          <select id="sort" name="tri" data-auto-submit>
+            <option value="newest" <%= filters.sort === 'newest' ? 'selected' : '' %>>Nouveautés</option>
+            <option value="price-asc" <%= filters.sort === 'price-asc' ? 'selected' : '' %>>Prix croissant</option>
+            <option value="price-desc" <%= filters.sort === 'price-desc' ? 'selected' : '' %>>Prix décroissant</option>
+            <option value="name" <%= filters.sort === 'name' ? 'selected' : '' %>>Nom (A → Z)</option>
+          </select>
+        </form>
+      </div>
+
+      <% if (products.length) { %>
+        <div class="product-grid product-grid--shop">
+          <% products.forEach(function (product) { %>
+            <%- include('partials/product-card', { product: product }) %>
+          <% }); %>
+        </div>
+      <% } else { %>
+        <div class="empty-state empty-state--boxed">
+          <p class="empty-state__title">Aucun produit ne correspond à votre recherche.</p>
+          <p>Essayez un autre mot-clé ou parcourez toutes nos catégories.</p>
+          <a class="btn btn--dark" href="/boutique">Voir toute la boutique</a>
+        </div>
+      <% } %>
+
+      <% if (pageCount > 1) { %>
+        <nav class="pagination" aria-label="Pagination">
+          <% if (page > 1) { %>
+            <a class="pagination__arrow" href="/boutique?<%= queryBase ? queryBase + '&' : '' %>page=<%= page - 1 %>" aria-label="Page précédente">←</a>
+          <% } %>
+          <% for (let index = 1; index <= pageCount; index += 1) { %>
+            <a href="/boutique?<%= queryBase ? queryBase + '&' : '' %>page=<%= index %>"
+               class="<%= index === page ? 'is-active' : '' %>"><%= index %></a>
+          <% } %>
+          <% if (page < pageCount) { %>
+            <a class="pagination__arrow" href="/boutique?<%= queryBase ? queryBase + '&' : '' %>page=<%= page + 1 %>" aria-label="Page suivante">→</a>
+          <% } %>
+        </nav>
+      <% } %>
+    </div>
+  </div>
+</section>

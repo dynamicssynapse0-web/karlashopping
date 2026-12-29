@@ -1,0 +1,52 @@
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+      <a href="/">Accueil</a><span>/</span><span class="is-current">Mes commandes</span>
+    </nav>
+    <h1>Mes commandes</h1>
+    <p class="page-head__sub">Bonjour <%= user.name %>, retrouvez ici l’historique de vos achats.</p>
+  </div>
+</section>
+
+<section class="section section--top">
+  <div class="container">
+    <% if (!orders.length) { %>
+      <div class="empty-state empty-state--boxed">
+        <p class="empty-state__title">Vous n’avez pas encore passé de commande</p>
+        <p>Nos nouveautés n’attendent que vous.</p>
+        <a class="btn btn--accent" href="/boutique">Découvrir la boutique</a>
+      </div>
+    <% } else { %>
+      <div class="orders-list">
+        <% orders.forEach(function (order) { %>
+          <article class="card order-card">
+            <div class="order-card__head">
+              <div>
+                <p class="eyebrow">Commande <%= order.reference %></p>
+                <p class="order-card__date"><%= formatDate(order.createdAt) %> · <%= order.items.length %> article<%= order.items.length > 1 ? 's' : '' %></p>
+              </div>
+              <span class="status-badge status-badge--<%= order.status %>"><%= statusLabels[order.status] || order.status %></span>
+            </div>
+
+            <ul class="order-card__items">
+              <% order.items.slice(0, 4).forEach(function (item) { %>
+                <li>
+                  <img src="<%= item.image %>" alt="<%= item.name %>" loading="lazy"
+                       onerror="this.onerror=null;this.src='/img/placeholder.svg'">
+                </li>
+              <% }); %>
+              <% if (order.items.length > 4) { %>
+                <li class="order-card__more">+<%= order.items.length - 4 %></li>
+              <% } %>
+            </ul>
+
+            <div class="order-card__footer">
+              <p class="order-card__total">Total <strong><%= formatPrice(order.total) %></strong></p>
+              <a class="btn btn--soft btn--sm" href="/confirmation/<%= order.id %>">Voir le détail</a>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+</section>

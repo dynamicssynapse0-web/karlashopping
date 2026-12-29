@@ -1,0 +1,11 @@
+<section class="error-page">
+  <div class="container">
+    <p class="error-page__code">403</p>
+    <h1>Accès refusé</h1>
+    <p><%= typeof message !== 'undefined' && message ? message : 'Vous n’avez pas les droits nécessaires pour accéder à cette page.' %></p>
+    <div class="error-page__actions">
+      <a class="btn btn--accent" href="/">Retour à l’accueil</a>
+      <% if (!user) { %><a class="btn btn--soft" href="/connexion">Se connecter</a><% } %>
+    </div>
+  </div>
+</section>

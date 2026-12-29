@@ -1,0 +1,83 @@
+<header class="site-header">
+  <% if (demoMode) { %>
+    <div class="demo-bar">
+      <span>Mode démo · données en mémoire · <a href="/inscription">créez un compte</a> pour tester</span>
+    </div>
+  <% } %>
+
+  <div class="header-top">
+    <div class="container header-top__inner">
+      <span>La boutique de mode · <%= storeName %></span>
+      <a href="/#services">Livraison &amp; informations</a>
+    </div>
+  </div>
+
+  <div class="container header__inner">
+    <button type="button" class="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <a class="logo brand-wordmark" href="/" aria-label="<%= storeName %> — accueil">
+      <img class="brand-wordmark__image" src="/img/logoarlette.jpeg" alt="">
+      <span><%= storeName %></span>
+    </a>
+
+    <div class="search-wrap" data-product-search>
+      <form class="search-bar" action="/boutique" method="get" role="search">
+        <input type="search" name="q" placeholder="Rechercher un vêtement…" class="search__input"
+               aria-label="Rechercher un produit" role="combobox" aria-autocomplete="list"
+               aria-expanded="false" aria-controls="product-suggestions" autocomplete="off">
+        <button type="submit" class="search__btn" aria-label="Rechercher">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path>
+          </svg>
+        </button>
+      </form>
+      <ul id="product-suggestions" class="search-suggestions" role="listbox" hidden></ul>
+    </div>
+
+    <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+      <a href="/boutique" class="<%= currentPath.startsWith('/boutique') || currentPath.startsWith('/produit') ? 'is-active' : '' %>">Boutique</a>
+      <a href="/boutique?tri=newest">Nouveautés</a>
+      <a href="/boutique?categorie=Mode">Mode</a>
+      <% if (user && user.role === 'admin') { %>
+        <a href="/admin" class="admin-link <%= currentPath.startsWith('/admin') ? 'is-active' : '' %>">Admin</a>
+      <% } %>
+    </nav>
+
+    <div class="header__actions">
+      <details class="account-menu">
+        <summary class="icon-btn" aria-label="Mon compte">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.6"></circle>
+            <path d="M4.5 20c.9-4 3.6-6 7.5-6s6.6 2 7.5 6"></path>
+          </svg>
+        </summary>
+        <div class="account-menu__panel">
+          <% if (user) { %>
+            <p class="account-menu__hello">Bonjour, <strong><%= user.name %></strong></p>
+            <a href="/mes-commandes">Mes commandes</a>
+            <% if (user.role === 'admin') { %>
+              <a href="/admin">Administration</a>
+            <% } %>
+            <form action="/deconnexion" method="post">
+              <button type="submit" class="account-menu__logout">Se déconnecter</button>
+            </form>
+          <% } else { %>
+            <p class="account-menu__hello">Bienvenue chez <%= storeName %></p>
+            <a href="/connexion">Se connecter</a>
+            <a href="/inscription">Créer un compte</a>
+          <% } %>
+        </div>
+      </details>
+
+      <a class="cart-btn" href="/panier" aria-label="Panier, <%= cartCount %> article(s)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M6 7h12l1 13H5L6 7Z"></path>
+          <path d="M9 10V6a3 3 0 0 1 6 0v4"></path>
+        </svg>
+        <span class="cart-btn__count" data-cart-count><%= cartCount %></span>
+      </a>
+    </div>
+  </div>
+</header>

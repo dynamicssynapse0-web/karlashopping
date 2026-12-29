@@ -1,0 +1,70 @@
+<section class="auth-section">
+  <div class="container auth-layout">
+    <div class="auth-card card">
+      <p class="eyebrow">Rejoignez-nous</p>
+      <h1>Créer un compte</h1>
+      <p class="auth-intro">Quelques secondes suffisent pour suivre vos commandes et retrouver vos coups de cœur.</p>
+
+      <% if (errors.global) { %>
+        <div class="alert alert--error" role="alert"><%= errors.global %></div>
+      <% } %>
+
+      <form action="/inscription" method="post" novalidate>
+        <div class="field">
+          <label for="name">Prénom et nom</label>
+          <input id="name" name="name" type="text" autocomplete="name" required
+                 value="<%= values.name %>" class="<%= errors.name ? 'has-error' : '' %>">
+          <% if (errors.name) { %><p class="field-error"><%= errors.name %></p><% } %>
+        </div>
+
+        <div class="field">
+          <label for="email">Adresse email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required
+                 value="<%= values.email %>" class="<%= errors.email ? 'has-error' : '' %>">
+          <% if (errors.email) { %><p class="field-error"><%= errors.email %></p><% } %>
+        </div>
+
+        <div class="field">
+          <label for="password">Mot de passe</label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" autocomplete="new-password" required
+                   minlength="6" class="<%= errors.password ? 'has-error' : '' %>" data-password-input>
+            <button type="button" class="password-toggle" data-password-toggle aria-label="Afficher le mot de passe" aria-pressed="false">👁️ Voir</button>
+          </div>
+          <p class="field-hint">6 caractères minimum.</p>
+          <% if (errors.password) { %><p class="field-error"><%= errors.password %></p><% } %>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Répéter le mot de passe</label>
+          <div class="password-wrap">
+            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required
+                   minlength="6" class="<%= errors.confirmPassword ? 'has-error' : '' %>" data-password-input data-confirm-password>
+            <button type="button" class="password-toggle" data-password-toggle aria-label="Afficher le mot de passe" aria-pressed="false">👁️ Voir</button>
+          </div>
+          <% if (errors.confirmPassword) { %><p class="field-error"><%= errors.confirmPassword %></p><% } %>
+        </div>
+
+        <button class="btn btn--accent btn--block btn--lg" type="submit">Créer mon compte</button>
+      </form>
+
+      <p class="auth-switch">Vous avez déjà un compte ? <a href="/connexion">Se connecter</a></p>
+
+      <% if (!demoMode && !authReady) { %>
+        <div class="alert alert--warning">
+          L’inscription Supabase n’est pas encore configurée (clé API manquante).
+        </div>
+      <% } %>
+    </div>
+
+    <aside class="auth-aside auth-aside--register">
+      <p class="eyebrow">Pourquoi un compte ?</p>
+      <blockquote>« J’aime l’idée de retrouver mes commandes et mes adresses sans tout retaper. »</blockquote>
+      <ul>
+        <li>Historique et suivi de commandes</li>
+        <li>Checkout plus rapide</li>
+        <li>Offres réservées aux membres</li>
+      </ul>
+    </aside>
+  </div>
+</section>

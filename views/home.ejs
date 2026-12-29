@@ -1,0 +1,67 @@
+<section class="fashion-hero">
+  <div class="fashion-hero__image">
+    <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&amp;fit=crop&amp;w=1800&amp;q=85"
+         alt="Collection de vêtements présentés sur un portant" fetchpriority="high"
+         onerror="this.onerror=null;this.src='/img/placeholder.svg'">
+  </div>
+  <div class="container fashion-hero__content">
+    <p class="fashion-hero__kicker">MAISON IYANNA · Mode &amp; style</p>
+    <h1>Votre style commence ici.</h1>
+    <p>Explorez les pièces de la boutique et composez votre prochain look.</p>
+    <div class="hero__actions">
+      <a class="btn btn--accent" href="/boutique">Découvrir la boutique</a>
+      <a class="btn fashion-hero__secondary" href="/boutique?tri=newest">Voir les nouveautés</a>
+    </div>
+  </div>
+</section>
+<% if (categories.length) { %>
+<section class="section fashion-categories">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow">À explorer</p><h2>Les collections</h2></div></div>
+    <div class="fashion-categories__grid">
+      <% categories.forEach(function (category) { %>
+        <a class="fashion-category" href="/boutique?categorie=<%= encodeURIComponent(category.name) %>">
+          <span><%= category.name %></span><span aria-hidden="true">↗</span>
+        </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+<section class="section section--soft">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="eyebrow">Tout juste arrivé</p><h2>Les nouveautés</h2></div>
+      <a class="text-link" href="/boutique?tri=newest">Voir tout →</a>
+    </div>
+    <% if (newest.length) { %>
+      <div class="product-grid">
+        <% newest.forEach(function (product) { %>
+          <%- include('partials/product-card', { product: product }) %>
+        <% }); %>
+      </div>
+    <% } else { %><p class="empty-state">Aucune nouveauté pour le moment.</p><% } %>
+  </div>
+</section>
+<% if (featured.length) { %>
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="eyebrow">Sélection MAISON IYANNA</p><h2>Nos coups de cœur</h2></div>
+      <a class="text-link" href="/boutique">Toute la boutique →</a>
+    </div>
+    <div class="product-grid">
+      <% featured.forEach(function (product) { %>
+        <%- include('partials/product-card', { product: product }) %>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+<section class="services" id="services">
+  <div class="container services__grid">
+    <div class="service"><h3>Livraison offerte</h3><p>Dès <%= formatPrice(freeShippingThreshold) %> d’achat.</p></div>
+    <div class="service"><h3>Suivre ma commande</h3><p><a class="text-link" href="/mes-commandes">Accéder à mes commandes →</a></p></div>
+    <div class="service"><h3>Mon panier</h3><p><a class="text-link" href="/panier">Consulter mon panier →</a></p></div>
+  </div>
+</section>

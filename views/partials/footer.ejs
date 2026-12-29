@@ -1,0 +1,43 @@
+<footer class="site-footer" id="contact">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a class="logo logo--light" href="/"><%= storeName %><span class="logo__dot">.</span></a>
+      <p>Découvrez les vêtements et les collections de la boutique.</p>
+      <p class="footer__contact">
+        <a href="mailto:bonjour@maisoniyanna.test">bonjour@maisoniyanna.test</a><br>
+        Du lundi au vendredi, 9h — 18h
+      </p>
+    </div>
+
+    <div class="footer__col">
+      <h4>Boutique</h4>
+      <a href="/boutique">Tous les produits</a>
+      <a href="/boutique?tri=newest">Nouveautés</a>
+      <a href="/boutique?categorie=Mode">Mode</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Informations</h4>
+      <a href="/#services">Livraison &amp; retours</a>
+      <a href="/#services">Paiement sécurisé</a>
+      <a href="/mes-commandes">Suivre ma commande</a>
+      <a href="/connexion">Mon compte</a>
+    </div>
+
+    <div class="footer__news">
+      <h4>La lettre <%= storeName %></h4>
+      <p>Nouveautés, coulisses et offres réservées à nos abonnés.</p>
+      <form class="newsletter" data-newsletter novalidate>
+        <label class="sr-only" for="newsletter-email">Votre email</label>
+        <input id="newsletter-email" type="email" name="email" placeholder="votre@email.fr" required>
+        <button class="btn btn--accent btn--sm" type="submit">Je m’inscris</button>
+      </form>
+      <p class="newsletter__message" data-newsletter-message aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <p>© <%= year %> <%= storeName %>. Tous droits réservés.</p>
+    <p>Fait avec soin · Node.js &amp; Supabase</p>
+  </div>
+</footer>

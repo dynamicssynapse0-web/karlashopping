@@ -1,0 +1,106 @@
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+      <a href="/">Accueil</a><span>/</span><span class="is-current">Panier</span>
+    </nav>
+    <h1>Mon panier</h1>
+    <p class="page-head__sub">
+      <%= cart.count %> article<%= cart.count > 1 ? 's' : '' %>
+      <% if (cart.count > 0) { %>· <%= formatPrice(cart.subtotal) %><% } %>
+    </p>
+  </div>
+</section>
+
+<section class="section section--top">
+  <div class="container">
+    <% if (!cart.items.length) { %>
+      <div class="empty-state empty-state--boxed">
+        <p class="empty-state__title">Votre panier est vide</p>
+        <p>Parcourez notre sélection et trouvez la pièce qui vous ressemble.</p>
+        <a class="btn btn--accent" href="/boutique">Découvrir la boutique</a>
+      </div>
+    <% } else { %>
+      <div class="cart-layout">
+        <div class="cart-items">
+          <% cart.items.forEach(function (item) { %>
+            <article class="cart-item">
+              <a class="cart-item__media" href="/produit/<%= item.product.slug %>">
+                <img src="<%= item.product.image %>" alt="<%= item.product.name %>" loading="lazy"
+                     onerror="this.onerror=null;this.src='/img/placeholder.svg'">
+              </a>
+
+              <div class="cart-item__body">
+                <p class="eyebrow"><%= item.product.category %></p>
+                <h3><a href="/produit/<%= item.product.slug %>"><%= item.product.name %></a></h3>
+                <p class="cart-item__unit"><%= formatPrice(item.product.price) %> l’unité</p>
+
+                <div class="cart-item__actions">
+                  <form class="cart-item__qty" action="/panier/mettre-a-jour" method="post">
+                    <input type="hidden" name="productId" value="<%= item.product.id %>">
+                    <label class="sr-only" for="qty-<%= item.product.id %>">Quantité</label>
+                    <input id="qty-<%= item.product.id %>" type="number" name="quantity"
+                           value="<%= item.quantity %>" min="1" max="<%= item.product.stock %>" inputmode="numeric">
+                    <button class="link-btn" type="submit">Mettre à jour</button>
+                  </form>
+
+                  <form action="/panier/supprimer" method="post">
+                    <input type="hidden" name="productId" value="<%= item.product.id %>">
+                    <button class="link-btn link-btn--muted" type="submit">Retirer</button>
+                  </form>
+                </div>
+              </div>
+
+              <p class="cart-item__total"><%= formatPrice(item.lineTotal) %></p>
+            </article>
+          <% }); %>
+
+          <div class="cart-toolbar">
+            <a class="text-link" href="/boutique">← Continuer mes achats</a>
+            <form action="/panier/vider" method="post">
+              <button class="link-btn link-btn--muted" type="submit">Vider le panier</button>
+            </form>
+          </div>
+        </div>
+
+        <aside class="summary">
+          <h2>Récapitulatif</h2>
+
+          <div class="summary__row">
+            <span>Sous-total</span>
+            <span><%= formatPrice(cart.subtotal) %></span>
+          </div>
+          <div class="summary__row">
+            <span>Livraison</span>
+            <span><%= cart.shippingFee === 0 ? 'Offerte' : formatPrice(cart.shippingFee) %></span>
+          </div>
+
+          <% if (cart.subtotal < cart.freeShippingThreshold) { %>
+            <div class="shipping-progress">
+              <p>Plus que <strong><%= formatPrice(cart.freeShippingThreshold - cart.subtotal) %></strong> pour la livraison offerte.</p>
+              <div class="shipping-progress__bar">
+                <span style="width: <%= Math.min(100, Math.round((cart.subtotal / cart.freeShippingThreshold) * 100)) %>%"></span>
+              </div>
+            </div>
+          <% } else { %>
+            <p class="summary__hint summary__hint--success">Livraison offerte, merci !</p>
+          <% } %>
+
+          <div class="summary__total">
+            <span>Total</span>
+            <strong><%= formatPrice(cart.total) %></strong>
+          </div>
+
+          <a class="btn btn--accent btn--block btn--lg" href="/commande">Passer commande</a>
+
+          <p class="summary__note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="4" y="10" width="16" height="10" rx="2"></rect>
+              <path d="M8 10V8a4 4 0 0 1 8 0v2"></path>
+            </svg>
+            Paiement sécurisé · Retours gratuits 30 jours
+          </p>
+        </aside>
+      </div>
+    <% } %>
+  </div>
+</section>
