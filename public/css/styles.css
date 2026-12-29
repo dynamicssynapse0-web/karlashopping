@@ -3501,3 +3501,18 @@ body { background: var(--cream); }
 @media (max-width: 640px) { .brand-wordmark__image { width: 34px; height: 34px; } }
 
 .brand-wordmark__image { border-radius: 50%; object-fit: cover; border: 1px solid var(--accent); }
+
+.about-intro { background: var(--cream-deep); padding: clamp(2.5rem, 6vw, 6rem) 0; }
+.about-intro__grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; align-items: center; }
+.about-intro h1 { max-width: 14ch; }
+.about-intro__grid > div > p:not(.eyebrow), .about-story > p:not(.eyebrow) { max-width: 65ch; color: var(--ink-soft); }
+.about-intro__brand { justify-self: center; }
+.about-intro__brand img { width: clamp(140px, 22vw, 280px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.about-story { max-width: 900px; }
+.about-values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+.about-values article { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem; }
+.about-values p { margin-bottom: 0; color: var(--ink-soft); }
+@media (max-width: 640px) {
+  .about-intro__grid, .about-values { grid-template-columns: 1fr; }
+  .about-intro__brand { justify-self: start; }
+}

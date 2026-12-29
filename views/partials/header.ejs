@@ -39,6 +39,7 @@
     <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
       <a href="/boutique" class="<%= currentPath.startsWith('/boutique') || currentPath.startsWith('/produit') ? 'is-active' : '' %>">Boutique</a>
       <a href="/boutique?tri=newest">Nouveautés</a>
+      <a href="/a-propos" class="<%= currentPath === '/a-propos' ? 'is-active' : '' %>">À propos</a>
       <a href="/boutique?categorie=Mode">Mode</a>
       <% if (user && user.role === 'admin') { %>
         <a href="/admin" class="admin-link <%= currentPath.startsWith('/admin') ? 'is-active' : '' %>">Admin</a>
